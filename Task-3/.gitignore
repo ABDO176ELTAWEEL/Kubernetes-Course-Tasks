@@ -1,0 +1,4 @@
+Kubernetes-Course-Tasks/
+*.key
+*.crt
+*.csr

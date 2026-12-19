@@ -1,0 +1,33 @@
+app:
+  replicaCount: 2
+  port: 8000
+  title: "Guestbook Task 3"
+  env: "k8s"
+  image:
+    repository: webapp-api
+    tag: task3
+mysql:
+  write:
+    replicaCount: 1
+    image:
+      repository: webapp-mysql
+      tag: task3
+  read:
+    replicaCount: 2
+    image:
+      repository: webapp-mysql
+      tag: task3
+  auth:
+    rootPassword: rootpass123
+    database: webapp
+    user: webapp
+    password: webapp123
+    replUser: repl
+    replPassword: repl123
+storage:
+  pv:
+    size: 2Gi
+    path: /data/webapp-mysql
+    node: minikube-m02
+  pvc:
+    size: 2Gi
